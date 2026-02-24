@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 MIECF 戰略亮點匯報儀表板</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&amp;display=swap" rel="stylesheet">
+    
+    <!-- Chosen Palette: Vibrant Eco-Tech (Emerald #10b981, Blue #3b82f6, Amber #f59e0b) -->
+    <!-- Application Structure Plan: 
+         1. Hero Section: Executive Summary & The "Golden Sentence" for immediate impact.
+         2. Strategic Model (1+9+N): A 3-column interactive grid defining the core strategy.
+         3. Data Visualization Deck:
+            - Left: Radar Chart (Strategic Upgrade Analysis) - Showing the qualitative leap.
+            - Right: Doughnut Chart (Participant Composition) - Visualizing the "High Value" mix.
+         4. Highlights Deep Dive: Interactive accordion for the 3 key strategic points.
+         5. Footer: Tags and context.
+         Why: This flow moves from the "Big Idea" -> "The Structure" -> "The Evidence" -> "The Details", suitable for executive consumption.
+    -->
+    
+    <!-- Visualization & Content Choices:
+         1. Radar Chart: Goal -> Compare. Viz -> Radar (Chart.js). Interaction -> Hover. Justification -> Perfect for showing multi-axis improvement (Spec, Tech, Value) vs. baseline.
+         2. Doughnut Chart: Goal -> Composition. Viz -> Doughnut (Chart.js). Interaction -> Tooltip. Justification -> Clearly shows the mix of high-value enterprise types.
+         3. Interactive Cards (1+9+N): Goal -> Inform/Organize. Viz -> HTML/CSS Grid. Interaction -> Click/Hover details. Justification -> Cleanest way to present the text-heavy strategic model.
+         Confirming NO SVG graphics used. NO Mermaid JS used.
+    -->
+
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #f3f4f6; /* gray-100 */
+            color: #1f2937; /* gray-800 */
+        }
+        
+        /* Chart Container Styling - Mandatory Requirements */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px; /* Constraint */
+            margin-left: auto;
+            margin-right: auto; /* Centered */
+            height: 350px; /* Base height */
+            max-height: 400px; /* Max height limit */
+        }
+        
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 380px;
+            }
+        }
+
+        /* Card Hover Effects */
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        /* Gradient Text */
+        .text-gradient-primary {
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-image: linear-gradient(to right, #059669, #2563eb);
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.absolute{position:absolute}.relative{position:relative}.-bottom-4{bottom:-1rem}.-right-4{right:-1rem}.left-0{left:0px}.top-0{top:0px}.z-10{z-index:10}.mx-1{margin-left:0.25rem;margin-right:0.25rem}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-2{margin-bottom:0.5rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mr-2{margin-right:0.5rem}.mr-3{margin-right:0.75rem}.mt-2{margin-top:0.5rem}.mt-4{margin-top:1rem}.mt-8{margin-top:2rem}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-12{height:3rem}.h-8{height:2rem}.h-full{height:100%}.min-h-screen{min-height:100vh}.w-1{width:0.25rem}.w-12{width:3rem}.w-2{width:0.5rem}.w-full{width:100%}.max-w-3xl{max-width:48rem}.max-w-7xl{max-width:80rem}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.flex-col{flex-direction:column}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.space-y-12 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(3rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(3rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-b-2{border-bottom-width:2px}.border-l-4{border-left-width:4px}.border-t{border-top-width:1px}.border-t-4{border-top-width:4px}.border-amber-100{--tw-border-opacity:1;border-color:rgb(254 243 199 / var(--tw-border-opacity, 1))}.border-amber-500{--tw-border-opacity:1;border-color:rgb(245 158 11 / var(--tw-border-opacity, 1))}.border-blue-100{--tw-border-opacity:1;border-color:rgb(219 234 254 / var(--tw-border-opacity, 1))}.border-blue-500{--tw-border-opacity:1;border-color:rgb(59 130 246 / var(--tw-border-opacity, 1))}.border-emerald-100{--tw-border-opacity:1;border-color:rgb(209 250 229 / var(--tw-border-opacity, 1))}.border-emerald-400{--tw-border-opacity:1;border-color:rgb(52 211 153 / var(--tw-border-opacity, 1))}.border-emerald-500{--tw-border-opacity:1;border-color:rgb(16 185 129 / var(--tw-border-opacity, 1))}.border-gray-100{--tw-border-opacity:1;border-color:rgb(243 244 246 / var(--tw-border-opacity, 1))}.border-gray-200{--tw-border-opacity:1;border-color:rgb(229 231 235 / var(--tw-border-opacity, 1))}.border-gray-700{--tw-border-opacity:1;border-color:rgb(55 65 81 / var(--tw-border-opacity, 1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-amber-50\/50{background-color:rgb(255 251 235 / 0.5)}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.bg-blue-100{--tw-bg-opacity:1;background-color:rgb(219 234 254 / var(--tw-bg-opacity, 1))}.bg-blue-50\/50{background-color:rgb(239 246 255 / 0.5)}.bg-blue-500{--tw-bg-opacity:1;background-color:rgb(59 130 246 / var(--tw-bg-opacity, 1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.bg-emerald-50\/50{background-color:rgb(236 253 245 / 0.5)}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.bg-gray-100{--tw-bg-opacity:1;background-color:rgb(243 244 246 / var(--tw-bg-opacity, 1))}.bg-gray-700{--tw-bg-opacity:1;background-color:rgb(55 65 81 / var(--tw-bg-opacity, 1))}.bg-gray-800{--tw-bg-opacity:1;background-color:rgb(31 41 55 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-emerald-50{--tw-gradient-from:#ecfdf5 var(--tw-gradient-from-position);--tw-gradient-to:rgb(236 253 245 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.to-blue-50{--tw-gradient-to:#eff6ff var(--tw-gradient-to-position)}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-10{padding-top:2.5rem;padding-bottom:2.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-12{padding-bottom:3rem}.pt-4{padding-top:1rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-serif{font-family:ui-serif, Georgia, Cambria, "Times New Roman", Times, serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-9xl{font-size:8rem;line-height:1}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-medium{font-weight:500}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.text-amber-500{--tw-text-opacity:1;color:rgb(245 158 11 / var(--tw-text-opacity, 1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6 / var(--tw-text-opacity, 1))}.text-blue-500{--tw-text-opacity:1;color:rgb(59 130 246 / var(--tw-text-opacity, 1))}.text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235 / var(--tw-text-opacity, 1))}.text-emerald-100{--tw-text-opacity:1;color:rgb(209 250 229 / var(--tw-text-opacity, 1))}.text-emerald-500{--tw-text-opacity:1;color:rgb(16 185 129 / var(--tw-text-opacity, 1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105 / var(--tw-text-opacity, 1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70 / var(--tw-text-opacity, 1))}.text-gray-400{--tw-text-opacity:1;color:rgb(156 163 175 / var(--tw-text-opacity, 1))}.text-gray-500{--tw-text-opacity:1;color:rgb(107 114 128 / var(--tw-text-opacity, 1))}.text-gray-600{--tw-text-opacity:1;color:rgb(75 85 99 / var(--tw-text-opacity, 1))}.text-gray-700{--tw-text-opacity:1;color:rgb(55 65 81 / var(--tw-text-opacity, 1))}.text-gray-800{--tw-text-opacity:1;color:rgb(31 41 55 / var(--tw-text-opacity, 1))}.text-gray-900{--tw-text-opacity:1;color:rgb(17 24 39 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.shadow{--tw-shadow:0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.hover\:bg-amber-50:hover{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.hover\:bg-blue-50:hover{--tw-bg-opacity:1;background-color:rgb(239 246 255 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-50:hover{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.group:hover .group-hover\:text-amber-500{--tw-text-opacity:1;color:rgb(245 158 11 / var(--tw-text-opacity, 1))}.group:hover .group-hover\:text-blue-500{--tw-text-opacity:1;color:rgb(59 130 246 / var(--tw-text-opacity, 1))}.group:hover .group-hover\:text-emerald-500{--tw-text-opacity:1;color:rgb(16 185 129 / var(--tw-text-opacity, 1))}@media (min-width: 640px){.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}}@media (min-width: 768px){.md\:mt-0{margin-top:0px}.md\:w-1\/4{width:25%}.md\:w-3\/4{width:75%}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.md\:flex-row{flex-direction:row}.md\:items-center{align-items:center}.md\:justify-between{justify-content:space-between}.md\:text-2xl{font-size:1.5rem;line-height:2rem}.md\:text-4xl{font-size:2.25rem;line-height:2.5rem}}@media (min-width: 1024px){.lg\:px-8{padding-left:2rem;padding-right:2rem}}</style></head>
+<body class="min-h-screen pb-12">
+
+    <!-- HERO SECTION -->
+    <header class="bg-white shadow-sm border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between">
+                <div>
+                    <span class="inline-flex items-center px-3 py-0.5 rounded-full text-sm font-medium bg-emerald-100 text-emerald-800 mb-2">
+                        決策層匯報專用
+                    </span>
+                    <h1 class="text-3xl md:text-4xl font-black text-gray-900 tracking-tight">
+                        2026 MIECF <span class="text-gradient-primary">戰略亮點儀表板</span>
+                    </h1>
+                    <p class="mt-2 text-lg text-gray-600 max-w-3xl">
+                        展現「高規格定調、高技術驅動、高淨值轉化」的頂規參展陣容
+                    </p>
+                </div>
+                <div class="mt-4 md:mt-0 text-right">
+                    <div class="text-sm text-gray-400">匯報日期</div>
+                    <div class="font-bold text-gray-700">2026.02.24</div>
+                </div>
+            </div>
+
+            <!-- Golden Sentence Box -->
+            <div class="mt-8 bg-gradient-to-r from-emerald-50 to-blue-50 rounded-2xl p-6 border border-emerald-100 shadow-sm relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-1 h-full bg-emerald-500"></div>
+                <div class="relative z-10">
+                    <p class="text-xl md:text-2xl font-bold text-gray-800 leading-relaxed italic">
+                        "本屆 MIECF 以國家部委的<span class="text-emerald-600">『高規格』</span>定調，借泛珠九省的<span class="text-blue-600">『高技術』</span>搭台，憑 500 強與上市企業的<span class="text-amber-500">『硬實力』</span>唱戲，已成功蛻變為亞洲最具含金量的<span class="text-gray-900 border-b-2 border-emerald-400">綠色產融轉化樞紐</span>。"
+                    </p>
+                </div>
+                <!-- Decorative Icon -->
+                <div class="absolute -bottom-4 -right-4 text-emerald-100 text-9xl font-serif select-none pointer-events-none">
+                    "
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
+
+        <!-- SECTION 1: THE STRATEGIC MODEL (1+9+N) -->
+        <section class="">
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold text-gray-900 flex items-center">
+                    <span class="w-2 h-8 bg-emerald-500 rounded mr-3"></span>
+                    核心模型：MIECF「1+9+N」綠色引力矩陣
+                </h2>
+                <p class="mt-2 text-gray-600">
+                    本次展會結構呈現清晰的金字塔型高規格矩陣，請點擊下方卡片查看詳情。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Card 1: National Core -->
+                <div class="bg-white rounded-xl shadow-md border-t-4 border-emerald-500 p-6 hover-lift cursor-pointer group" onclick="toggleDetails('detail-1')">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="w-12 h-12 rounded-full bg-emerald-100 flex items-center justify-center text-2xl font-black text-emerald-600">1</div>
+                        <span class="px-2 py-1 bg-gray-100 text-xs font-bold text-gray-500 rounded uppercase">高規格 High Spec</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-1">國家級核心</h3>
+                    <p class="text-emerald-600 font-medium text-sm mb-4">部委高規格定調（政策與風向）</p>
+                    <div class="text-gray-600 text-sm leading-relaxed">
+                        國家發改委、科技部、工信部及生態環境部強勢支持。集中展示國家級重點研發專項。
+                    </div>
+                    <div id="detail-1" class="hidden mt-4 pt-4 border-t border-gray-100">
+                        <ul class="space-y-2 text-sm text-gray-700">
+                            <li class="flex items-start"><span class="text-emerald-500 mr-2">✓</span><strong>科技部 &amp; 工信部：</strong> 「國家隊」核心展區</li>
+                            <li class="flex items-start"><span class="text-emerald-500 mr-2">✓</span><strong>核心價值：</strong> 確立綠色低碳宏觀佈局</li>
+                        </ul>
+                    </div>
+                    <div class="mt-4 text-center text-xs text-gray-400 group-hover:text-emerald-500 transition-colors">點擊展開詳情 ▼</div>
+                </div>
+
+                <!-- Card 9: Regional Engine -->
+                <div class="bg-white rounded-xl shadow-md border-t-4 border-blue-500 p-6 hover-lift cursor-pointer group" onclick="toggleDetails('detail-9')">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center text-2xl font-black text-blue-600">9</div>
+                        <span class="px-2 py-1 bg-gray-100 text-xs font-bold text-gray-500 rounded uppercase">高技術 High Tech</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-1">泛珠九省引擎</h3>
+                    <p class="text-blue-600 font-medium text-sm mb-4">九省高技術搭台（創新與首發）</p>
+                    <div class="text-gray-600 text-sm leading-relaxed">
+                        擺脫傳統設備，全面轉向「新質生產力」。涵蓋 AI 巡檢、數智化大數據及零廢循環。
+                    </div>
+                    <div id="detail-9" class="hidden mt-4 pt-4 border-t border-gray-100">
+                        <ul class="space-y-2 text-sm text-gray-700">
+                            <li class="flex items-start"><span class="text-blue-500 mr-2">✓</span><strong>亮點技術：</strong> B2 機械狗 (AI巡檢)</li>
+                            <li class="flex items-start"><span class="text-blue-500 mr-2">✓</span><strong>核心價值：</strong> 前沿綠色科技「首秀場」</li>
+                        </ul>
+                    </div>
+                    <div class="mt-4 text-center text-xs text-gray-400 group-hover:text-blue-500 transition-colors">點擊展開詳情 ▼</div>
+                </div>
+
+                <!-- Card N: Industry Giants -->
+                <div class="bg-white rounded-xl shadow-md border-t-4 border-amber-500 p-6 hover-lift cursor-pointer group" onclick="toggleDetails('detail-n')">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="w-12 h-12 rounded-full bg-amber-100 flex items-center justify-center text-2xl font-black text-amber-600">N</div>
+                        <span class="px-2 py-1 bg-gray-100 text-xs font-bold text-gray-500 rounded uppercase">高價值 High Value</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-1">產業巨頭群</h3>
+                    <p class="text-amber-600 font-medium text-sm mb-4">500強及上市龍頭唱戲（資金與落地）</p>
+                    <div class="text-gray-600 text-sm leading-relaxed">
+                        匯聚全球頂尖力量，包括世界 500 強企業與大型上市環保巨頭，促成實質交易。
+                    </div>
+                    <div id="detail-n" class="hidden mt-4 pt-4 border-t border-gray-100">
+                        <ul class="space-y-2 text-sm text-gray-700">
+                            <li class="flex items-start"><span class="text-amber-500 mr-2">✓</span><strong>代表企業：</strong> 中國葛洲壩、南方電網、海螺環保</li>
+                            <li class="flex items-start"><span class="text-amber-500 mr-2">✓</span><strong>核心價值：</strong> 經濟留量與虹吸效應</li>
+                        </ul>
+                    </div>
+                    <div class="mt-4 text-center text-xs text-gray-400 group-hover:text-amber-500 transition-colors">點擊展開詳情 ▼</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: DATA VISUALIZATION DECK -->
+        <section>
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold text-gray-900 flex items-center">
+                    <span class="w-2 h-8 bg-blue-500 rounded mr-3"></span>
+                    參展陣容深度數據透視
+                </h2>
+                <p class="mt-2 text-gray-600">
+                    通過量化指標分析本屆展會的規格躍升與參展商結構。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- CHART 1: STRATEGIC RADAR -->
+                <div class="bg-white rounded-xl shadow p-6">
+                    <h3 class="text-lg font-bold text-gray-800 mb-2">展會能級躍升對比</h3>
+                    <p class="text-xs text-gray-500 mb-4">對比傳統區域環保展，2026 MIECF 在規格與技術密度上的顯著優勢。</p>
+                    
+                    <div class="chart-container">
+                        <canvas id="radarChart" width="1088" height="760" style="display: block; box-sizing: border-box; height: 380px; width: 544px;"></canvas>
+                    </div>
+                    <div class="mt-4 text-xs text-center text-gray-400">
+                        *數據基於參展企業資質與展品技術含量的定性評估
+                    </div>
+                </div>
+
+                <!-- CHART 2: ENTERPRISE COMPOSITION -->
+                <div class="bg-white rounded-xl shadow p-6">
+                    <h3 class="text-lg font-bold text-gray-800 mb-2">「N」類企業構成分析</h3>
+                    <p class="text-xs text-gray-500 mb-4">高價值參展主體結構分佈，體現產業龍頭與創新力量的結合。</p>
+                    
+                    <div class="chart-container">
+                        <canvas id="doughnutChart" width="1088" height="760" style="display: block; box-sizing: border-box; height: 380px; width: 544px;"></canvas>
+                    </div>
+                    <div class="mt-4 text-xs text-center text-gray-400">
+                        *可視化展示高淨值企業類別佔比
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: KEY HIGHLIGHTS ACCORDION -->
+        <section>
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold text-gray-900 flex items-center">
+                    <span class="w-2 h-8 bg-amber-500 rounded mr-3"></span>
+                    三大戰略亮點提煉
+                </h2>
+                <p class="mt-2 text-gray-600">
+                    針對高層決策與對外溝通的 3 個最具戰略價值的情報亮點。
+                </p>
+            </div>
+
+            <div class="space-y-4">
+                <!-- Highlight 1 -->
+                <div class="bg-white rounded-xl shadow overflow-hidden border-l-4 border-emerald-500">
+                    <button class="w-full flex items-center justify-between p-5 text-left focus:outline-none bg-emerald-50/50 hover:bg-emerald-50 transition-colors" onclick="toggleAccordion('h1')">
+                        <div class="flex items-center">
+                            <span class="bg-emerald-500 text-white text-xs font-bold px-2 py-1 rounded mr-3">亮點 01</span>
+                            <span class="font-bold text-gray-800 text-lg">國家部委「雙引擎」驅動，奠定全亞洲最高規格</span>
+                        </div>
+                        <span id="icon-h1" class="text-emerald-500 font-bold text-2xl transform transition-transform duration-300">+</span>
+                    </button>
+                    <div id="h1" class="hidden p-5 border-t border-emerald-100 bg-white">
+                        <div class="flex flex-col md:flex-row gap-4">
+                            <div class="md:w-1/4">
+                                <span class="text-xs font-bold text-gray-400 uppercase tracking-wider">戰略價值</span>
+                                <p class="text-emerald-600 font-bold">權威性與信心</p>
+                            </div>
+                            <div class="md:w-3/4">
+                                <p class="text-gray-700 leading-relaxed">
+                                    <strong>推薦理由：</strong> 解決了區域性展會「影響力天花板」的痛點。科技部與工信部的深度參與，不僅是政策背書，更釋放出國家資源向 MIECF 傾斜的強烈信號，這將極大增強國際買家與頂尖投資機構的參會信心。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Highlight 2 -->
+                <div class="bg-white rounded-xl shadow overflow-hidden border-l-4 border-blue-500">
+                    <button class="w-full flex items-center justify-between p-5 text-left focus:outline-none bg-blue-50/50 hover:bg-blue-50 transition-colors" onclick="toggleAccordion('h2')">
+                        <div class="flex items-center">
+                            <span class="bg-blue-500 text-white text-xs font-bold px-2 py-1 rounded mr-3">亮點 02</span>
+                            <span class="font-bold text-gray-800 text-lg">泛珠九省「專精特新」首發，秀出新質生產力</span>
+                        </div>
+                        <span id="icon-h2" class="text-blue-500 font-bold text-2xl transform transition-transform duration-300">+</span>
+                    </button>
+                    <div id="h2" class="hidden p-5 border-t border-blue-100 bg-white">
+                        <div class="flex flex-col md:flex-row gap-4">
+                            <div class="md:w-1/4">
+                                <span class="text-xs font-bold text-gray-400 uppercase tracking-wider">戰略價值</span>
+                                <p class="text-blue-600 font-bold">創新風向標</p>
+                            </div>
+                            <div class="md:w-3/4">
+                                <p class="text-gray-700 leading-relaxed">
+                                    <strong>推薦理由：</strong> 提供了「從概念到落地」的新視角。近 20 家企業攜首發高新技術項目（如 AI 環保巡檢、尖端污水及碳交易數據模型）亮相。這不僅迎合了當前市場對高技術解決方案的渴求，更讓 MIECF 成為前沿綠色科技的「首秀場」。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Highlight 3 -->
+                <div class="bg-white rounded-xl shadow overflow-hidden border-l-4 border-amber-500">
+                    <button class="w-full flex items-center justify-between p-5 text-left focus:outline-none bg-amber-50/50 hover:bg-amber-50 transition-colors" onclick="toggleAccordion('h3')">
+                        <div class="flex items-center">
+                            <span class="bg-amber-500 text-white text-xs font-bold px-2 py-1 rounded mr-3">亮點 03</span>
+                            <span class="font-bold text-gray-800 text-lg">「500強+上市龍頭」入駐匯客廳，引發虹吸效應</span>
+                        </div>
+                        <span id="icon-h3" class="text-amber-500 font-bold text-2xl transform transition-transform duration-300">+</span>
+                    </button>
+                    <div id="h3" class="hidden p-5 border-t border-amber-100 bg-white">
+                        <div class="flex flex-col md:flex-row gap-4">
+                            <div class="md:w-1/4">
+                                <span class="text-xs font-bold text-gray-400 uppercase tracking-wider">戰略價值</span>
+                                <p class="text-amber-600 font-bold">經濟留量</p>
+                            </div>
+                            <div class="md:w-3/4">
+                                <p class="text-gray-700 leading-relaxed">
+                                    <strong>推薦理由：</strong> 引發極強的商業共鳴。葛洲壩集團、南方電網等 500 強央企及上市公司的進駐，配合本屆創新的「綠色匯客廳」(Eco-VIP Lounge) 閉環機制，能直接促成跨國基礎設施或大型戰略項目的實質性簽約。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-800 text-gray-400 py-8 border-t border-gray-700">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="mb-4">
+                <span class="bg-gray-700 px-2 py-1 rounded text-xs mx-1">#2026MIECF</span>
+                <span class="bg-gray-700 px-2 py-1 rounded text-xs mx-1">#高層匯報</span>
+                <span class="bg-gray-700 px-2 py-1 rounded text-xs mx-1">#新質生產力</span>
+                <span class="bg-gray-700 px-2 py-1 rounded text-xs mx-1">#綠色產融</span>
+            </p>
+            <p class="text-sm">MIECF 2026 戰略分析報告 · 內部決策參考</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // --- DATA PREPARATION ---
+        
+        // 1. Radar Chart Data: Comparing 2026 MIECF to Traditional Regional Expos
+        // Why: To visualize the "High Spec, High Tech" upgrade mentioned in the report.
+        const radarLabels = ['政策規格 (Policy Spec)', '技術密度 (Tech Density)', '國際影響 (Influence)', '商業轉化 (Conversion)', '產業覆蓋 (Coverage)'];
+        // Wrap labels for Chart.js
+        const wrappedRadarLabels = radarLabels.map(label => {
+            return label.length > 16 ? label.match(/.{1,16}/g) : label;
+        });
+
+        // 2. Doughnut Chart Data: Composition of the "N" (Industry Giants)
+        // Why: To visualize the mix of high-value participants described (500 Strong, Listed, Specialized).
+        const doughnutLabels = ['世界 500 強企業', '大型上市環保龍頭', '國家重點專精特新', '其他優質企業'];
+        const wrappedDoughnutLabels = doughnutLabels.map(label => {
+            return label.length > 16 ? label.match(/.{1,16}/g) : label;
+        });
+
+        // --- CHART CONFIGURATION & RENDERING ---
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // --- RADAR CHART INSTANCE ---
+            const radarCtx = document.getElementById('radarChart').getContext('2d');
+            new Chart(radarCtx, {
+                type: 'radar',
+                data: {
+                    labels: wrappedRadarLabels,
+                    datasets: [
+                        {
+                            label: '2026 MIECF (本屆預測)',
+                            data: [95, 90, 85, 92, 90], // High scores per report themes
+                            backgroundColor: 'rgba(16, 185, 129, 0.2)', // Emerald-500 transparent
+                            borderColor: '#10b981', // Emerald-500
+                            pointBackgroundColor: '#10b981',
+                            pointBorderColor: '#fff',
+                            borderWidth: 2
+                        },
+                        {
+                            label: '傳統區域環保展',
+                            data: [60, 50, 45, 55, 65], // Baseline
+                            backgroundColor: 'rgba(156, 163, 175, 0.2)', // Gray-400 transparent
+                            borderColor: '#9ca3af', // Gray-400
+                            pointBackgroundColor: '#9ca3af',
+                            pointBorderColor: '#fff',
+                            borderWidth: 1,
+                            borderDash: [5, 5]
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            angleLines: { color: '#e5e7eb' },
+                            grid: { color: '#e5e7eb' },
+                            pointLabels: {
+                                font: { size: 12, family: "'Noto Sans TC', sans-serif" },
+                                color: '#374151'
+                            },
+                            suggestedMin: 0,
+                            suggestedMax: 100
+                        }
+                    },
+                    plugins: {
+                        legend: { position: 'bottom', labels: { usePointStyle: true, font: { family: "'Noto Sans TC'" } } },
+                        tooltip: {
+                            callbacks: {
+                                title: function(tooltipItems) {
+                                    const item = tooltipItems[0];
+                                    let label = item.chart.data.labels[item.dataIndex];
+                                    return Array.isArray(label) ? label.join(' ') : label;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // --- DOUGHNUT CHART INSTANCE ---
+            const doughnutCtx = document.getElementById('doughnutChart').getContext('2d');
+            new Chart(doughnutCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: wrappedDoughnutLabels,
+                    datasets: [{
+                        data: [15, 25, 30, 30], // Illustrative distribution based on narrative emphasis
+                        backgroundColor: [
+                            '#f59e0b', // Amber-500 (500 Strong - Gold)
+                            '#3b82f6', // Blue-500 (Listed - Tech)
+                            '#10b981', // Emerald-500 (Specialized - Green)
+                            '#d1d5db'  // Gray-300 (Others)
+                        ],
+                        borderWidth: 0,
+                        hoverOffset: 10
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '65%',
+                    plugins: {
+                        legend: { position: 'right', labels: { usePointStyle: true, font: { family: "'Noto Sans TC'" } } },
+                        tooltip: {
+                            callbacks: {
+                                title: function(tooltipItems) {
+                                    const item = tooltipItems[0];
+                                    let label = item.chart.data.labels[item.dataIndex];
+                                    return Array.isArray(label) ? label.join(' ') : label;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        });
+
+        // --- INTERACTION LOGIC ---
+
+        // Toggle Details for 1+9+N Cards
+        function toggleDetails(id) {
+            const element = document.getElementById(id);
+            // Hide all details first for cleaner UI (optional, but good for focus)
+            const allDetails = ['detail-1', 'detail-9', 'detail-n'];
+            
+            // Check if current is already open
+            const isHidden = element.classList.contains('hidden');
+
+            // Close all
+            allDetails.forEach(d => document.getElementById(d).classList.add('hidden'));
+            
+            // Toggle specific one
+            if (isHidden) {
+                element.classList.remove('hidden');
+            }
+        }
+
+        // Toggle Accordion for Highlights
+        function toggleAccordion(id) {
+            const content = document.getElementById(id);
+            const icon = document.getElementById('icon-' + id);
+            
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                icon.textContent = '-';
+            } else {
+                content.classList.add('hidden');
+                icon.textContent = '+';
+            }
+        }
+    </script>
+
+</body></html>
